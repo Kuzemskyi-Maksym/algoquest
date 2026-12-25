@@ -54,7 +54,13 @@ I want to use it in my own lessons, see where students get stuck and tune the di
 
 ---
 
+## Demo video
+
+Ready to upload: [`docs/video/algoquest-demo.mp4`](video/algoquest-demo.mp4) (2:30, 1920×1080, burned-in English subtitles, no sound track). [`algoquest-demo.srt`](video/algoquest-demo.srt) has the same subtitles for YouTube. `node scripts/video.mjs` records it again from the live site.
+
 ## Video script (2:30)
+
+The recorded subtitles are a shortened version of this text. Use the full text if you add a voice-over.
 
 Record at 1280×720 or larger, English interface, animations on. Burn in the subtitles: the video must make sense without sound. Rehearse each level once so the clicks are smooth.
 

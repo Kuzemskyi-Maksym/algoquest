@@ -8,6 +8,8 @@ No account, nothing to install. Works on phones, tablets and desktops, in Englis
 
 ![Sorting crates by hand, then watching selection sort do it next to the player's moves](docs/media/gameplay.gif)
 
+**[Watch the 2:30 demo video](docs/video/algoquest-demo.mp4)** (subtitled, no sound needed)
+
 ## The problem
 
 I tutor school students in maths and programming. Many of them can recite bubble sort or binary search, but cannot say *why* one is slow and the other fast. They memorise algorithms as text. Algorithm visualisers don't fix this, because the student only watches.
@@ -100,6 +102,7 @@ Browser checks need a build and, once, `npx playwright install chromium`:
 npm run build && npm run e2e
 npm run e2e -- https://algoquest-lake.vercel.app/   # the same checks on the live site
 npm run media     # re-record screenshots and the GIF (needs ffmpeg)
+node scripts/video.mjs   # re-record the demo video from the live site (needs ffmpeg)
 ```
 
 ## What the tests prove
