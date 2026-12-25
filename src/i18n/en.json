@@ -41,7 +41,7 @@
   "ui.closeBag": "Close the bag",
   "ui.lockPlan": "Lock the plan",
   "ui.result3": "As good as the algorithm",
-  "ui.result2": "Solved, with a few steps to spare",
+  "ui.result2": "Solved, but it can be shorter",
   "ui.result1": "Solved the long way",
   "ui.beat": "Fewer steps than the algorithm",
   "ui.withHint": "A hint took one star.",
