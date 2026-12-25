@@ -1,0 +1,36 @@
+{
+  "name": "algoquest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A puzzle game where you perform the algorithm by hand.",
+  "license": "MIT",
+  "author": "Maksym Kuzemskyi",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
+    "media": "node scripts/media.mjs"
+  },
+  "dependencies": {
+    "@fontsource/balsamiq-sans": "^6.0.0",
+    "@fontsource/onest": "^6.0.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "gifenc": "^1.0.3",
+    "globals": "^17.15.1",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
