@@ -73,6 +73,10 @@ export const shelfView: View<ShelfState, number> = {
   describe(s, i) {
     const v = s.books[i];
     const params = { i: i + 1, v };
+    if (s.kind === 'guess') return { key: v === s.want ? 'move.guessed' : v < s.want ? 'move.higher' : 'move.lower', params };
+    if (s.kind === 'first' && found({ ...s, opened: [...s.opened, i] })) {
+      return { key: 'move.proven', params: { ...params, first: range({ ...s, opened: [...s.opened, i] })[0] + 1 } };
+    }
     if (v === s.want) return { key: s.kind === 'first' ? 'move.copy' : 'move.found', params };
     if (s.kind === 'linear') return { key: 'move.notIt', params };
     return { key: v < s.want ? 'move.tooSmall' : 'move.tooBig', params };

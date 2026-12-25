@@ -149,6 +149,8 @@ jobs.push(['keyboard only', async () => {
   await page.locator('.results').waitFor();
   await page.goto(`${base}#play/find-guess?seed=5&n=10`);
   await page.getByRole('heading', { name: 'The secret number' }).waitFor();
+  // Opening a page moves the focus to its start; wait for that first.
+  await page.waitForFunction(() => document.activeElement?.id === 'main');
   await page.locator('.play canvas').focus();
   for (let k = 0; k < 10 && !(await page.locator('.results').count()); k++) {
     await page.keyboard.press('ArrowRight');

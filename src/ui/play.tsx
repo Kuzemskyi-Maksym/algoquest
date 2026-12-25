@@ -74,12 +74,12 @@ function Board({ level, seed, n, route, onAgain }: { level: Level; seed: number;
     const slip = view.slip?.(before, move) ?? false;
     const text = view.describe(before, move);
     if (!session.play(move)) {
-      setShake({ id, n: shake.n + 1 });
+      setShake((old) => ({ id, n: old.n + 1 }));
       sound('bad');
       return;
     }
-    if (slip) setShake({ id, n: shake.n + 1 });
-    setPast([...past, before]);
+    if (slip) setShake((old) => ({ id, n: old.n + 1 }));
+    setPast((old) => [...old, before]);
     setHints([]);
     setCaption(t(text.key, text.params));
     say(`${t(text.key, text.params)}. ${t(`unit.${level.unit}`)}: ${session.cost}`);
@@ -137,7 +137,7 @@ function Board({ level, seed, n, route, onAgain }: { level: Level; seed: number;
       <div class="hud">
         <p class="counter"><b data-testid="cost">{cost}</b> <span>{t(`unit.${level.unit}`)}</span></p>
         <p class="budget">
-          <span aria-hidden="true">{'★'.repeat(3 - lost)}{'☆'.repeat(lost)}</span> {t('ui.budget', { a: target, b: par })}
+          <span class="left" aria-hidden="true">{'★'.repeat(3 - lost)}{'☆'.repeat(lost)}</span> <span class="nowrap">{t('ui.budget3', { a: target })}</span>{par > target && <> · <span class="nowrap">{t('ui.budget2', { b: par })}</span></>}
         </p>
         <div class="tools">
           <button type="button" class="btn" onClick={hint} disabled={solved} title={t('ui.hintCost')}>{t('ui.hint')} <small>−★</small></button>

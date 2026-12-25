@@ -23,7 +23,7 @@ export function GrowthChart({ n, cost }: { n: number; cost: number }) {
           </g>
         ))}
         {[5, 10, 15, 20].map((v) => <text key={v} x={x(v)} y={H - B + 18} text-anchor="middle">{v}</text>)}
-        <text x={W - 86} y={H - B + 18}>{t('ui.growthAxis')}</text>
+        <text x={W - 70} y={H - B + 18}>{t('ui.growthAxis')}</text>
         <path d={curve((v) => v * v)} class="line bad" />
         <path d={curve((v) => v * Math.log2(v))} class="line good" />
         <text x={x(20) + 8} y={y(400) + 5} class="strong">n²</text>

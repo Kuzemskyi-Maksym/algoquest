@@ -32,7 +32,6 @@
   "ui.resetSure": "Erase all stars? Tap again to confirm",
   "ui.resetDone": "Progress erased.",
   "ui.settingsNote": "Everything is saved only on this device.",
-  "ui.budget": "3 stars: up to {a} · 2 stars: up to {b}",
   "ui.board": "Puzzle board. Arrow keys move, Enter selects.",
   "ui.sendRest": "Send the rest, free",
   "ui.leftToPay": "Left to pay: {v}",
@@ -69,7 +68,7 @@
   "ui.start": "Start",
   "ui.searching": "Searching: distances spread out from the start",
   "ui.finished": "Finished",
-  "ui.stepChart": "{unit} so far, moment by moment",
+  "ui.stepChart": "Running total: {unit}",
   "ui.growthTitle": "What happens on 20 crates?",
   "ui.growthYou": "you: {v}",
   "ui.growthAxis": "crates",
@@ -254,5 +253,11 @@
   "badge.daily": "Today's three",
   "badge.daily.how": "Finish a daily challenge",
   "badge.all": "Full notebook",
-  "badge.all.how": "Three stars in every level"
+  "badge.all.how": "Three stars in every level",
+  "move.guessed": "{v}. That is the number",
+  "move.higher": "{v}? Higher",
+  "move.lower": "{v}? Lower",
+  "move.proven": "Place {i}: {v}. Proven: the first copy is in place {first}",
+  "ui.budget3": "3 stars: up to {a}",
+  "ui.budget2": "2 stars: up to {b}"
 }

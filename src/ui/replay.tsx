@@ -96,7 +96,7 @@ export function Replay({ level, start, moves }: { level: Level; start: unknown; 
         <input type="range" min={0} max={end} value={at} aria-label={t('ui.frame', { i: at, n: end })} onInput={(e) => jump(Number(e.currentTarget.value))} />
         <button type="button" class="btn" aria-pressed={fast} onClick={() => setFast(!fast)} aria-label={t('ui.speed')}>{fast ? '2.5×' : '1×'}</button>
       </div>
-      <StepChart a={mine.map((f) => f.cost)} b={theirs.map((f) => f.cost)} names={names} now={at} title={t('ui.stepChart', { unit })} />
+      {level.world !== 'treasury' && <StepChart a={mine.map((f) => f.cost)} b={theirs.map((f) => f.cost)} names={names} now={at} title={t('ui.stepChart', { unit })} />}
       {!save.settings.motion && <p class="sr">{t('ui.frame', { i: at, n: end })}</p>}
     </section>
   );

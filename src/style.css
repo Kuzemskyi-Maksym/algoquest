@@ -112,7 +112,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .counter { font: 700 1.05rem var(--hand); }
 .counter b { font-size: 2rem; }
 .budget { flex: 1; min-width: 210px; color: var(--soft); }
-.budget > span { color: #8a5a00; font-size: 1.25rem; letter-spacing: 1px; }
+.nowrap { white-space: nowrap; }
+.budget .left { color: #8a5a00; font-size: 1.25rem; letter-spacing: 1px; }
 .tools { display: flex; gap: 8px; }
 .stage { background: var(--sheet); border: 2px solid var(--ink); border-radius: 12px; padding: 8px; }
 .home .stage { background: none; border: 0; padding: 0; }
