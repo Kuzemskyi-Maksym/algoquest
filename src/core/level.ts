@@ -2,7 +2,7 @@ export type WorldId = 'warehouse' | 'library' | 'city' | 'treasury';
 
 export interface Text {
   key: string;
-  params?: Record<string, string | number>;
+  params?: Record<string, string | number | undefined>;
 }
 
 /** A named algorithm that can be replayed next to the player. */

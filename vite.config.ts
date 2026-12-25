@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
-import { defineConfig, type Plugin } from 'vite';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 /**
  * Emits a service worker that precaches every file of the build, so the game
@@ -28,4 +29,5 @@ export default defineConfig({
   base: './',
   plugins: [offline()],
   build: { target: 'es2022' },
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
 });

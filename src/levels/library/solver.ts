@@ -38,9 +38,17 @@ export interface TreeNode {
   right?: TreeNode;
 }
 
-/** Every question binary search could ask on this shelf. */
-export function decisionTree(lo: number, hi: number, depth = 0): TreeNode | undefined {
-  if (lo > hi) return undefined;
+/**
+ * Every question binary search could ask on this shelf. Looking for the first
+ * copy keeps the middle book in play, so its tree is slightly different.
+ */
+export function decisionTree(lo: number, hi: number, first = false, depth = 0): TreeNode | undefined {
+  if (first ? lo >= hi : lo > hi) return undefined;
   const mid = (lo + hi) >> 1;
-  return { mid, depth, left: decisionTree(lo, mid - 1, depth + 1), right: decisionTree(mid + 1, hi, depth + 1) };
+  return {
+    mid,
+    depth,
+    left: decisionTree(lo, first ? mid : mid - 1, first, depth + 1),
+    right: decisionTree(mid + 1, hi, first, depth + 1),
+  };
 }

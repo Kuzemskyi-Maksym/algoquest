@@ -25,8 +25,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
     // Fresh page when online, cached page when not.
-    event.respondWith(fetch(request).catch(() => caches.match('./').then((r) => r ?? Response.error())));
+    event.respondWith(fetch(request).catch(() => caches.match('./', { ignoreVary: true }).then((r) => r ?? Response.error())));
     return;
   }
-  event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));
+  event.respondWith(caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)));
 });

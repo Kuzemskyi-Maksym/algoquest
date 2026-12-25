@@ -46,9 +46,8 @@ export function generateAdjacent(seed: number, n: number): BeltState {
   const weights = rng.distinct(n, 1, Math.max(20, n * 4));
   const lo = n - 1;
   const hi = Math.max(lo, Math.floor((n * (n - 1)) / 3));
-  let crates = weights;
   for (let i = 0; i < 400; i++) {
-    crates = rng.shuffle(weights);
+    const crates = rng.shuffle(weights);
     const inv = inversions(crates);
     if (inv >= lo && inv <= hi) return { crates };
   }

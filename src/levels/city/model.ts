@@ -176,15 +176,21 @@ export function generateRoads(seed: number, n: number): RoadsState {
 
 /** Plain O(n^2) Dijkstra: distances from one junction. */
 export function roadDistances(s: Pick<RoadsState, 'edges' | 'cells'>, from: number): number[] {
-  const dist = s.cells.map(() => Infinity);
-  dist[from] = 0;
-  const open = new Set(s.cells.keys());
-  while (open.size) {
-    const i = [...open].reduce((a, b) => (dist[b] < dist[a] ? b : a));
-    open.delete(i);
-    for (const { to, w } of roadNeighbours(s, i)) dist[to] = Math.min(dist[to], dist[i] + w);
+  const near: { to: number; w: number }[][] = s.cells.map(() => []);
+  for (const [a, b, w] of s.edges) {
+    near[a].push({ to: b, w });
+    near[b].push({ to: a, w });
   }
-  return dist;
+  const dist = s.cells.map(() => Infinity);
+  const done = s.cells.map(() => false);
+  dist[from] = 0;
+  for (;;) {
+    let i = -1;
+    for (let k = 0; k < dist.length; k++) if (!done[k] && dist[k] < Infinity && (i < 0 || dist[k] < dist[i])) i = k;
+    if (i < 0) return dist;
+    done[i] = true;
+    for (const { to, w } of near[i]) dist[to] = Math.min(dist[to], dist[i] + w);
+  }
 }
 
 /* ---------- 4. Several deliveries ---------- */
