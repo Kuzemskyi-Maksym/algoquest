@@ -23,6 +23,7 @@ export const swapRules: Rules<M.BeltState, M.SwapMove> = {
   solve: Solve.selection,
   target: Solve.minSwaps,
   par: (s) => Solve.minSwaps(s) + 2,
+  rivals: (s) => [{ name: 'bubble', moves: Solve.bubble(s) }],
 };
 
 export const insertRules: Rules<M.InsertState, M.InsertMove> = {
@@ -34,6 +35,7 @@ export const insertRules: Rules<M.InsertState, M.InsertMove> = {
   solve: Solve.binaryInsertion,
   target: (s) => Solve.insertionBound(s.crates.length),
   par: (s) => Math.ceil(Solve.insertionBound(s.crates.length) * 1.3),
+  rivals: (s) => [{ name: 'oneByOne', moves: Solve.linearInsertion(s) }],
 };
 
 export const mergeRules: Rules<M.MergeState, M.MergeMove> = {

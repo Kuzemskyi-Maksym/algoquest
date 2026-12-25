@@ -56,6 +56,18 @@ export function binaryInsertion(start: InsertState): InsertMove[] {
   return moves;
 }
 
+/** Textbook insertion sort: compare with the neighbour, then the next one, and so on. */
+export function linearInsertion(start: InsertState): InsertMove[] {
+  let s = start;
+  const moves: InsertMove[] = [];
+  while (s.done < s.crates.length) {
+    const move: InsertMove = s.lo < s.hi ? { weigh: s.hi - 1 } : { put: s.lo };
+    moves.push(move);
+    s = applyInsert(s, move);
+  }
+  return moves;
+}
+
 /** Fewest weighings that are always enough: ceil(log2(i + 1)) for each new crate. */
 export function insertionBound(n: number): number {
   let total = 0;
